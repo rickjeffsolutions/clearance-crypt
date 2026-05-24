@@ -1,0 +1,62 @@
+# requirements.txt
+# last updated: who knows. probably me at some point. don't @ me
+# sprint 3 had "big ML plans" — Yusuf's idea. Yusuf is no longer with us (he left for google)
+# TODO: actually clean this up before the NARA demo on the 31st
+
+# --- core ---
+cryptography==42.0.5
+httpx==0.27.0
+pydantic==2.7.1
+pydantic-settings==2.3.0
+
+# for the declassification pipeline
+python-docx==1.1.2
+pypdf==4.2.0
+lxml==5.2.2
+
+# auth / jwt stuff — CR-2291 still open btw
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+# database
+sqlalchemy==2.0.30
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# async
+anyio==4.3.0
+uvicorn[standard]==0.29.0
+fastapi==0.111.0
+
+# util
+python-dotenv==1.0.1
+structlog==24.1.0
+tenacity==8.3.0
+click==8.1.7
+
+# --- DO NOT REMOVE — "legacy ML layer" (sprint 3, rip) ---
+# Fatima said we'd circle back to this. that was february. it's may.
+# the model was supposed to auto-tag classification levels. it didn't.
+# pourquoi est-ce que ça marche pas — on a tout essayé
+tensorflow==2.16.1
+torch==2.3.0
+torchvision==0.18.0
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+# transformers==4.40.1  # broke everything on python 3.12, commented out since march 14
+                        # JIRA-8827 — blocked. не трогай.
+
+# --- testing ---
+pytest==8.2.0
+pytest-asyncio==0.23.7
+pytest-cov==5.0.0
+httpx  # already above but pytest imports complain if it's not here too??? idk
+
+# --- optional / prod infra ---
+sentry-sdk==2.3.1
+boto3==1.34.101  # S3 for the encrypted doc vault
+
+# pinned because 5.x broke our middleware and i spent 6 hours on it
+starlette==0.37.2

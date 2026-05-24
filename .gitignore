@@ -1,0 +1,165 @@
+# clearance-crypt .gitignore
+# last touched: 2026-01-09 ~2am because Marcus committed SF-312 AGAIN
+# je suis fatiguée de ce projet mais bon
+
+# ============================================================
+# CLASSIFIED / CONTROLLED UNCLASSIFIED FIXTURES
+# we do NOT commit test fixtures that are actual CUI/FOUO
+# ============================================================
+fixtures/classified/
+fixtures/fouo/
+fixtures/cui/
+*.classified
+*.fouo
+*.cui
+test/data/real_*
+test/data/actual_*
+
+# SF-312 templates — Marcus stop committing these oh my god
+# see CR-2291, and the follow-up CR-2304, and the follow-up to that
+SF-312*.pdf
+SF-312*.docx
+SF312*.pdf
+SF312*.docx
+sf312*
+sf-312*
+# also whoever committed the signed ones, you know who you are
+*_signed.pdf
+*_signed_final.pdf
+*_signed_FINAL_v2.pdf
+*_FINAL_FINAL*.pdf
+
+# DISS credentials — local only, NEVER committed
+# Fatima lost access for two weeks last time this happened
+.diss_creds
+.diss_creds.local
+diss_credentials.json
+diss_config.local.*
+*.diss_token
+diss_auth/
+
+# ============================================================
+# API KEYS AND SECRETS — seriously people
+# TODO: set up pre-commit hook for this, ticket #441
+# ============================================================
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.local.json
+config/local.py
+config/production.py
+local_settings.py
+*_secrets.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# eo13526 pipeline local overrides
+pipeline.local.yaml
+pipeline.local.json
+override_*.yaml
+
+# ============================================================
+# NARA submission artifacts
+# ============================================================
+nara_submissions/drafts/
+nara_submissions/sent/
+# keep the schema but not the actual submissions, obviously
+!nara_submissions/schema/
+
+# OCR scratch output — these get huge fast and are always garbage
+ocr_scratch/
+ocr_tmp/
+*.ocr.txt
+redaction_preview/
+
+# ============================================================
+# PYTHON
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+.venv/
+env/
+dist/
+build/
+*.egg-info/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ============================================================
+# NODE (the frontend nobody asked for — merci beaucoup Rémi)
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.next/
+
+# ============================================================
+# GENERAL DEV DEBRIS
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.iml
+*.iws
+.project
+.classpath
+
+# logs — пожалуйста не коммитить логи
+logs/
+*.log
+*.log.*
+
+# scratch notes, joel's todo lists, etc
+scratch/
+notes/
+TODO.local.md
+*.local.md
+
+# sqlite dbs that somehow appear everywhere
+*.db
+*.sqlite
+*.sqlite3
+
+# docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# terraform state — do not ever commit this
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# ============================================================
+# ACCIDENTAL COPIES OF THINGS
+# naming convention for "i don't know where to put this"
+# ============================================================
+Copy of *
+copy of *
+*- Copy.*
+*_copy.*
+*_backup.*
+*_bak.*
+*_old.*
+*_OLD.*
+*_v1_old.*
+# the seventeen SF-312 variations Marcus had locally
+# (yes I counted, yes I'm still annoyed)
+*_draft_*.pdf
+*_draft_*.docx
